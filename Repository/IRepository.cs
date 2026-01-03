@@ -4,9 +4,21 @@ namespace StorageSysten.Repository
 {
     public interface IRepository
     {
-        void Add(User user);
-        void Remove(User user);
+        void AddUser(User user);
+        void RemoveUser(User user);
 
-        User? GetById(int id);
+        User? GetUserById(int id);
+
+        void AddProduct(Product product);
+
+        void RemoveProduct(Product product);
+
+        Product? GetProductById(long id);
+
+        void AddStorage(Storage storage);
+
+        void RemoveStorage(Storage storage);
+
+        Storage? GetStorageById(long id);
     }
 }

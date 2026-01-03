@@ -18,17 +18,26 @@ namespace StorageSysten.Controllers
     {
         [Route("signUp")]
         [HttpPost]
-        public IActionResult signUp(User user)
+        public string signUp(User user)
         {
-            repository.Add(user);
-            return Ok();
+            repository.AddUser(user);
+            var claims = new List<Claim> { new Claim(ClaimTypes.Name, user.Name + " " + user.Password) };
+
+            var jwt = new JwtSecurityToken(
+                    issuer: JWTOptions.ISSUER,
+                    audience: JWTOptions.AUDIENCE,
+                    claims: claims,
+                    expires: DateTime.UtcNow.Add(TimeSpan.FromMinutes(2)),
+                    signingCredentials: new SigningCredentials(JWTOptions.GetSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256));
+
+            return new JwtSecurityTokenHandler().WriteToken(jwt);
         }
 
         [Route("getById/{id:int}")]
         [HttpGet]
         public IActionResult GetById(int id)
         {
-            var user = repository.GetById(id);
+            var user = repository.GetUserById(id);
             if (user != null)
                 return Ok(user);
             else
